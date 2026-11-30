@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --color-page: #fffffa;
+  --color-sand: #ded1c1;
+  --color-clay: #ac947b;
+  --color-olive-dark: #706441;
+  --color-near-black: #2a2713;
+  --color-coral: #E8734A;
+  --color-neutral-gray: #888888;
+}
+
+@layer base {
+  html {
+    background-color: #fffffa;
+    color: #2a2713;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #706441;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 300ms;
+}
+
+/* Editorial display font: Newsreader italic with optical sizing */
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-editorial-roman {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: normal;
+}
+
+.font-sans-editorial {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Premium easing curve: cubic-bezier(0.4, 0, 0.2, 1) */
+.transition-editorial {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 400ms;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fffffa;
+}
+::-webkit-scrollbar-thumb {
+  background: #ded1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ac947b;
+}

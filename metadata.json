@@ -1,0 +1,6 @@
+{
+  "name": "Terra Solis — Estate Olive Oil",
+  "description": "Giornale di raccolta e cantina di allocazione per olio extravergine d'oliva monocultivar, estratto a freddo e non filtrato nella Svizzera italiana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
