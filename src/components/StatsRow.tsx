@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { STATS } from '../data/estateData';
 
 export const StatsRow: React.FC = () => {
