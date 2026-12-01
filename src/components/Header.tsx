@@ -12,13 +12,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAllocation, totalItemsCoun
         {/* Zone 1: Marchio di tenuta a sinistra */}
         <a
           href="#"
-          className="text-[12px] font-sans font-medium uppercase tracking-[0.2em] text-[#2a2713] whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
+          className="text-[13px] font-sans font-medium uppercase tracking-[0.2em] text-[#2a2713] whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
         >
           TERRA SOLIS
         </a>
 
         {/* Zone 2: 4 voci di navigazione su una riga */}
-        <nav className="hidden md:flex items-center gap-7 text-[11px] uppercase tracking-wider font-sans text-[#706441]">
+        <nav className="hidden md:flex items-center gap-7 text-[12px] uppercase tracking-wider font-sans text-[#706441]">
           <a
             href="#raccolta"
             className="whitespace-nowrap shrink-0 hover:text-[#2a2713] transition-colors relative group py-1"
@@ -54,15 +54,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAllocation, totalItemsCoun
           <button
             onClick={onOpenAllocation}
             aria-label="Apri la prenotazione dell'allocazione di cantina"
-            className="h-[40px] px-4 rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[10.5px] uppercase tracking-widest font-sans font-medium flex items-center gap-2 hover:bg-[#ded1c1]/40 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-[42px] px-4 rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[11.5px] uppercase tracking-widest font-sans font-medium flex items-center gap-2 hover:bg-[#ded1c1]/40 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Riserva di Cantina</span>
             {totalItemsCount > 0 ? (
-              <span className="w-5 h-5 rounded-full bg-[#E8734A] text-white text-[10px] flex items-center justify-center font-medium tabular-nums">
+              <span className="w-5 h-5 rounded-full bg-[#E8734A] text-white text-[11px] flex items-center justify-center font-medium tabular-nums">
                 {totalItemsCount}
               </span>
             ) : (
-              <span className="text-[12px] leading-none text-[#706441]">→</span>
+              <span className="text-[13px] leading-none text-[#706441]">→</span>
             )}
           </button>
         </div>

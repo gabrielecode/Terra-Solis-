@@ -35,10 +35,10 @@ export const StatsRow: React.FC = () => {
                 idx === 2 ? 'sm:border-l sm:border-[#ded1c1]/80' : ''
               }`}
             >
-              <span className="text-[10px] uppercase tracking-[0.14em] font-sans text-[#706441] mb-1.5 font-medium">
+              <span className="text-[11.5px] uppercase tracking-[0.14em] font-sans text-[#706441] mb-2 font-medium">
                 {stat.label}
               </span>
-              <span className="text-[19px] sm:text-[20px] font-sans font-medium text-[#2a2713] tabular-nums tracking-tight">
+              <span className="text-[22px] sm:text-[26px] font-sans font-medium text-[#2a2713] tabular-nums tracking-tight">
                 {stat.value}
               </span>
             </motion.div>

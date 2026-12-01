@@ -27,19 +27,19 @@ export const Hero: React.FC<HeroProps> = ({ onReserveClick }) => {
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-5 sm:px-8">
         <div className="w-full max-w-[1200px] mx-auto text-center flex flex-col items-center">
           {/* Titolo in corsivo con grazie */}
-          <h1 className="font-editorial text-[26px] sm:text-[32px] md:text-[36px] leading-[1.25] text-[#2a2713] mb-6 drop-shadow-xs">
+          <h1 className="font-editorial text-[32px] sm:text-[40px] md:text-[46px] leading-[1.2] text-[#2a2713] mb-7 drop-shadow-xs">
             Prima spremitura a freddo della raccolta di novembre, non filtrata e viva.
           </h1>
 
-          {/* Bottone a pillola primario: fondo bianco, testo oliva scuro, raggio 10px, altezza 44px */}
+          {/* Bottone a pillola primario: fondo bianco, testo oliva scuro, raggio 10px, altezza 48px */}
           <button
             onClick={onReserveClick}
-            className="group h-[44px] px-5 rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[11px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-1.5 transition-all duration-200 hover:bg-[#ded1c1] active:scale-[0.97] cursor-pointer"
+            className="group h-[48px] px-6 rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[12px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-2 transition-all duration-200 hover:bg-[#ded1c1] active:scale-[0.97] cursor-pointer"
           >
             <span>Riserva la Raccolta 2026</span>
             <span
               aria-hidden="true"
-              className="text-[12px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+              className="text-[14px] leading-none transition-transform duration-200 group-hover:translate-x-1"
             >
               →
             </span>

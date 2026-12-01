@@ -109,13 +109,13 @@ export const Allocations: React.FC<AllocationsProps> = ({
           }}
           className="text-center mb-8"
         >
-          <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#706441] block mb-2 font-medium">
+          <span className="text-[11.5px] uppercase tracking-[0.2em] font-sans text-[#706441] block mb-2 font-medium">
             ALLOCAZIONE RACCOLTA 2026
           </span>
-          <h2 className="font-editorial text-[24px] sm:text-[26px] leading-[1.3] text-[#2a2713]">
+          <h2 className="font-editorial text-[26px] sm:text-[32px] leading-[1.3] text-[#2a2713]">
             Edizioni numerate di tenuta dalla spremitura di novembre.
           </h2>
-          <p className="font-editorial text-[14px] text-[#706441] mt-2">
+          <p className="font-editorial text-[16px] sm:text-[17px] text-[#706441] mt-2.5">
             Tiratura limitata a 1’840 bottiglie numerate a mano. Consegna protetta in tutta la Svizzera.
           </p>
         </motion.div>
@@ -168,15 +168,15 @@ export const Allocations: React.FC<AllocationsProps> = ({
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
-                        <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-[6px] bg-[#2a2713]/75 text-[#fffffa] text-[10px] font-mono tabular-nums backdrop-blur-xs">
+                        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-[6px] bg-[#2a2713]/75 text-[#fffffa] text-[11px] font-mono tabular-nums backdrop-blur-xs">
                           0{index + 1} / 0{CAROUSEL_SLIDES.length}
                         </div>
                       </div>
-                      <div className="p-3.5 border-t border-[#ded1c1]/60 bg-[#fffffa]">
-                        <h3 className="text-[13px] font-sans font-medium text-[#2a2713] leading-snug">
+                      <div className="p-4 border-t border-[#ded1c1]/60 bg-[#fffffa]">
+                        <h3 className="text-[15px] font-sans font-medium text-[#2a2713] leading-snug">
                           {slide.title}
                         </h3>
-                        <p className="font-editorial text-[12.5px] text-[#706441] mt-0.5">
+                        <p className="font-editorial text-[14px] text-[#706441] mt-0.5">
                           {slide.caption}
                         </p>
                       </div>
@@ -225,7 +225,7 @@ export const Allocations: React.FC<AllocationsProps> = ({
                 );
               })}
             </div>
-            <span className="text-[11px] font-mono text-[#706441] tabular-nums">
+            <span className="text-[12px] font-mono text-[#706441] tabular-nums">
               {visibleCount > 1
                 ? `0${safeActiveSlide + 1}–0${safeActiveSlide + visibleCount} / 0${CAROUSEL_SLIDES.length}`
                 : `0${safeActiveSlide + 1} / 0${CAROUSEL_SLIDES.length}`}
@@ -258,55 +258,55 @@ export const Allocations: React.FC<AllocationsProps> = ({
                   count > 0 ? 'border-[#706441] ring-1 ring-[#706441]/30' : 'border-[#ded1c1]'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-2">
+                <div className="flex items-start justify-between gap-3 mb-2.5">
                   <div>
-                    <h3 className="font-sans font-medium text-[15px] text-[#2a2713] leading-snug">
+                    <h3 className="font-sans font-medium text-[17px] sm:text-[18px] text-[#2a2713] leading-snug">
                       {edition.name}
                     </h3>
-                    <div className="text-[11px] font-sans text-[#706441] flex items-center gap-2 mt-0.5">
+                    <div className="text-[13px] font-sans text-[#706441] flex items-center gap-2 mt-1">
                       <span>{edition.volume}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-[10px]">{edition.lotNumber}</span>
+                      <span className="font-mono text-[12px]">{edition.lotNumber}</span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[17px] font-sans font-medium text-[#2a2713] tabular-nums">
+                    <span className="text-[19px] sm:text-[20px] font-sans font-medium text-[#2a2713] tabular-nums">
                       CHF {edition.price}
                     </span>
-                    <span className="block text-[9.5px] uppercase font-sans text-[#888888]">
+                    <span className="block text-[11.5px] uppercase font-sans text-[#6b6b5e]">
                       {edition.bottlesRemaining} bottiglie rimaste
                     </span>
                   </div>
                 </div>
 
-                <p className="text-[12.5px] font-sans text-[#706441] leading-relaxed mb-4">
+                <p className="text-[14.5px] sm:text-[15px] font-sans text-[#706441] leading-relaxed mb-4">
                   {edition.description}
                 </p>
 
                 {/* Pulsanti Quantità */}
-                <div className="flex items-center justify-between pt-3 border-t border-[#ded1c1]/60">
+                <div className="flex items-center justify-between pt-3.5 border-t border-[#ded1c1]/60">
                   <div className="flex items-center border border-[#ded1c1] rounded-[8px] bg-white overflow-hidden">
                     <button
                       onClick={() => onUpdateQuantity(edition.id, -1)}
                       disabled={count === 0}
                       aria-label={`Riduci allocazione per ${edition.name}`}
-                      className="w-9 h-8 flex items-center justify-center text-[#706441] hover:bg-[#ded1c1]/30 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-[14px] cursor-pointer"
+                      className="w-10 h-9 flex items-center justify-center text-[#706441] hover:bg-[#ded1c1]/30 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-[16px] cursor-pointer"
                     >
                       −
                     </button>
-                    <span className="w-9 h-8 flex items-center justify-center text-[12px] font-medium text-[#2a2713] tabular-nums">
+                    <span className="w-10 h-9 flex items-center justify-center text-[14px] font-medium text-[#2a2713] tabular-nums">
                       {count}
                     </span>
                     <button
                       onClick={() => onUpdateQuantity(edition.id, 1)}
                       aria-label={`Aumenta allocazione per ${edition.name}`}
-                      className="w-9 h-8 flex items-center justify-center text-[#706441] hover:bg-[#ded1c1]/30 transition-colors text-[14px] cursor-pointer"
+                      className="w-10 h-9 flex items-center justify-center text-[#706441] hover:bg-[#ded1c1]/30 transition-colors text-[16px] cursor-pointer"
                     >
                       +
                     </button>
                   </div>
 
-                  <span className="text-[11px] font-sans text-[#706441]">
+                  <span className="text-[13px] font-sans text-[#706441]">
                     {count > 0 ? (
                       <span className="text-[#2a2713] font-medium">
                         CHF {count * edition.price} subtotale
@@ -343,22 +343,22 @@ export const Allocations: React.FC<AllocationsProps> = ({
             /* Bottone secondario corallo #E8734A usato una sola volta qui per la conferma allocazione */
             <button
               onClick={onOpenCheckout}
-              className="w-full h-[44px] rounded-[10px] bg-[#E8734A] text-white text-[11px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-2 hover:bg-[#d6653d] active:scale-[0.98] transition-all duration-200 shadow-xs cursor-pointer"
+              className="w-full h-[48px] rounded-[10px] bg-[#E8734A] text-white text-[12px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-2 hover:bg-[#d6653d] active:scale-[0.98] transition-all duration-200 shadow-xs cursor-pointer"
             >
               <span>Verifica Allocazione ({totalReservedBottles} selezionate)</span>
-              <span className="text-[12px]">→</span>
+              <span className="text-[14px]">→</span>
             </button>
           ) : (
             <button
               onClick={() => onUpdateQuantity('edition-trio', 1)}
-              className="w-full h-[44px] rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[11px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-2 hover:bg-[#ded1c1] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="w-full h-[48px] rounded-[10px] bg-white border border-[#ded1c1] text-[#2a2713] text-[12px] uppercase tracking-widest font-sans font-medium flex items-center justify-center gap-2 hover:bg-[#ded1c1] active:scale-[0.98] transition-all duration-200 cursor-pointer"
             >
               <span>Seleziona Il Trittico di Raccolta</span>
-              <span className="text-[12px]">→</span>
+              <span className="text-[14px]">→</span>
             </button>
           )}
 
-          <p className="text-[11px] font-sans text-[#888888] text-center mt-3">
+          <p className="text-[13px] font-sans text-[#6b6b5e] text-center mt-3.5">
             Garanzia di conservazione: le bottiglie sono spedite con imballaggi protetti contro gli sbalzi termici.
           </p>
         </motion.div>

@@ -124,7 +124,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-[10px] bg-[#2a2713] text-[#fffffa] text-[12px] font-sans shadow-lg flex items-center gap-3 transition-all duration-300 border border-[#ded1c1]/20 animate-fadeIn"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-[10px] bg-[#2a2713] text-[#fffffa] text-[13.5px] font-sans shadow-lg flex items-center gap-3 transition-all duration-300 border border-[#ded1c1]/20 animate-fadeIn"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#E8734A]" />
           <span>{toastMessage}</span>

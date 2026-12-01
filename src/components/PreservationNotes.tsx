@@ -49,10 +49,10 @@ export const PreservationNotes: React.FC = () => {
     <section className="w-full bg-[#ded1c1]/20 py-16 sm:py-20 border-t border-[#ded1c1]">
       <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="text-center mb-8">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#706441] block mb-2 font-medium">
+          <span className="text-[11.5px] uppercase tracking-[0.2em] font-sans text-[#706441] block mb-2 font-medium">
             PROTOCOLLO DI CONSERVAZIONE DI CANTINA
           </span>
-          <h2 className="font-editorial text-[22px] sm:text-[24px] text-[#2a2713] leading-snug">
+          <h2 className="font-editorial text-[26px] sm:text-[32px] text-[#2a2713] leading-snug">
             Cura dell’olio vivo e note del sommelier.
           </h2>
         </div>
@@ -68,22 +68,22 @@ export const PreservationNotes: React.FC = () => {
                 <button
                   onClick={() => toggle(faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-[#ded1c1]/20 transition-colors cursor-pointer"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#ded1c1]/20 transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-mono text-[#ac947b]">{faq.number}</span>
-                    <span className="text-[13px] font-sans font-medium text-[#2a2713]">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-[12.5px] font-mono text-[#706441]">{faq.number}</span>
+                    <span className="text-[15px] sm:text-[16px] font-sans font-medium text-[#2a2713]">
                       {faq.title}
                     </span>
                   </div>
-                  <span className="text-[14px] text-[#706441] shrink-0 font-light">
+                  <span className="text-[16px] text-[#706441] shrink-0 font-light">
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-1 text-[12.5px] font-sans text-[#706441] leading-relaxed border-t border-[#ded1c1]/50">
-                    <p className="pl-6">{faq.content}</p>
+                  <div className="px-5 pb-5 pt-2 text-[14.5px] sm:text-[15px] font-sans text-[#706441] leading-[1.7] border-t border-[#ded1c1]/50">
+                    <p className="pl-7">{faq.content}</p>
                   </div>
                 )}
               </div>
