@@ -11,7 +11,7 @@ export const SensoryMatrix: React.FC<SensoryMatrixProps> = ({ onSelectCultivarFo
 
   return (
     <section id="varieta" className="w-full bg-[#fffffa] py-14 sm:py-20 border-t border-[#ded1c1]/40">
-      <div className="max-w-[500px] mx-auto px-5 sm:px-6">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Intestazione sezione in corsivo con grazie */}
         <div className="text-center mb-8">
           <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#706441] block mb-2">

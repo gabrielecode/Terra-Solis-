@@ -4,8 +4,8 @@ export const ImageBand: React.FC = () => {
   return (
     <section id="raccolta" className="w-full bg-[#ded1c1] py-16 sm:py-20">
       {/* Breve riga d'introduzione in corsivo con grazie */}
-      <div className="max-w-[500px] mx-auto px-6 text-center mb-8 sm:mb-10">
-        <p className="font-editorial text-[18px] sm:text-[20px] leading-[1.3] text-[#2a2713] text-balance">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 text-center mb-8 sm:mb-10">
+        <p className="font-editorial text-[18px] sm:text-[20px] leading-[1.3] text-[#2a2713]">
           Terrazzamenti in pietra affacciati sul lago e protetti dai venti alpini, dove il microclima mite rallenta la maturazione autunnale.
         </p>
         <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#706441] mt-3 block">
@@ -25,7 +25,7 @@ export const ImageBand: React.FC = () => {
       </div>
 
       {/* Didascalia sottostante */}
-      <div className="max-w-[500px] mx-auto px-6 text-center mt-6">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 text-center mt-6">
         <p className="font-editorial text-[14px] sm:text-[15px] text-[#706441] leading-relaxed">
           Gli oliveti secolari affondano le radici nel calcare morenico, traendo nutrimento idrico esclusivamente dalle falde profonde e dalle brezze alpine.
         </p>

@@ -7,7 +7,7 @@ export const StatsRow: React.FC = () => {
 
   return (
     <section className="w-full bg-[#fffffa] pb-12 sm:pb-16">
-      <div className="max-w-[500px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-8">
         {/* Griglia a 4 colonne (o 2x2 su mobile) con filetti da 1px */}
         <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#ded1c1]/80 rounded-[4px] overflow-hidden bg-white/40">
           {STATS.map((stat, idx) => (

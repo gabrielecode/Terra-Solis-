@@ -3,19 +3,19 @@ import React from 'react';
 export const EditorialNarrative: React.FC = () => {
   return (
     <section id="estrazione" className="w-full bg-[#fffffa] py-16 sm:py-24 border-t border-[#ded1c1]/40">
-      <div className="max-w-[500px] mx-auto px-5 sm:px-6">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Occhiello editoriale */}
         <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#706441] block text-center mb-3">
           PROTOCOLLO DI ESTRAZIONE A FREDDO
         </span>
 
         {/* Titolo di sezione in corsivo con grazie */}
-        <h2 className="font-editorial text-[24px] sm:text-[26px] leading-[1.3] text-[#2a2713] text-center mb-8 text-balance">
+        <h2 className="font-editorial text-[24px] sm:text-[26px] leading-[1.3] text-[#2a2713] text-center mb-8">
           Arrestare l’ossidazione entro duecentoquaranta minuti.
         </h2>
 
         {/* Fotografia macro inserita nel testo (rapporto 4:3) */}
-        <div className="relative aspect-[4/3] rounded-[10px] overflow-hidden border border-[#ded1c1]/80 mb-6 bg-[#ded1c1]">
+        <div className="relative aspect-[4/3] max-w-[560px] mx-auto rounded-[10px] overflow-hidden border border-[#ded1c1]/80 mb-6 bg-[#ded1c1]">
           <img
             src="/src/assets/images/olive_oil_pour_cruet_1796033192626.jpg"
             alt="Colata di olio extravergine dorato-smeraldo estratto a freddo che scende in una ciotola di terracotta"

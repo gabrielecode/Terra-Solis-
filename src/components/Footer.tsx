@@ -3,7 +3,7 @@ import React from 'react';
 export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-[#fffffa] py-14 sm:py-20 border-t border-[#ded1c1]">
-      <div className="max-w-[500px] mx-auto px-6 text-center space-y-6">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 text-center space-y-6">
         {/* Marchio di tenuta ripetuto in piccolo */}
         <div className="flex justify-center">
           <a

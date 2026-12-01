@@ -1,7 +1,40 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EDITIONS } from '../data/estateData';
 import { AllocationEdition } from '../types';
+
+const CAROUSEL_SLIDES = [
+  {
+    src: '/src/assets/images/estate_bottle_minimal_1796033192279.jpg',
+    alt: 'Bottiglia d’olio extravergine di tenuta con etichetta in carta materica posata su blocco di travertino',
+    title: 'Cru Singolo Annata 2026',
+    caption: 'Vetro scuro anti-UV su travertino',
+  },
+  {
+    src: '/src/assets/images/bottle_duo_cellar_1796111740643.jpg',
+    alt: 'Coppia di bottiglie in vetro ambrato da 500 ml con etichetta in carta cotone su pietra chiara',
+    title: 'La Coppia di Cantina',
+    caption: 'Due monocultivar complementari',
+  },
+  {
+    src: '/src/assets/images/bottle_trio_crate_1796111738732.jpg',
+    alt: 'Cofanetto artigianale in legno chiaro con tre bottiglie numerate adagiate in lana di legno',
+    title: 'Il Trittico di Raccolta',
+    caption: 'Cassetta in legno con sigillo',
+  },
+  {
+    src: '/src/assets/images/bottle_wax_seal_1796111739169.jpg',
+    alt: 'Dettaglio del collo della bottiglia sigillato a mano con cera d’api naturale e ceralacca',
+    title: 'Sigillatura artigianale',
+    caption: 'Cera d’api e collarino numerato',
+  },
+  {
+    src: '/src/assets/images/bottle_tasting_table_1796111740510.jpg',
+    alt: 'Bottiglia di tenuta accanto a una ciotola in gres con olio nuovo verde-oro e pane di segale',
+    title: 'Assaggio di frantoio',
+    caption: 'Mosto vivo non filtrato a 23.2 °C',
+  },
+];
 
 interface AllocationsProps {
   quantities: Record<string, number>;
@@ -16,10 +49,48 @@ export const Allocations: React.FC<AllocationsProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const totalReservedBottles = Object.values(quantities).reduce((acc, q) => acc + q, 0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 640 ? 1 : 3
+  );
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const update = () => setVisibleCount(mq.matches ? 3 : 1);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const maxIndex = Math.max(0, CAROUSEL_SLIDES.length - visibleCount);
+  const safeActiveSlide = Math.min(activeSlide, maxIndex);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNextSlide();
+      else handlePrevSlide();
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <section id="allocazioni" className="w-full bg-[#ded1c1]/20 py-16 sm:py-24 border-t border-[#ded1c1]">
-      <div className="max-w-[500px] mx-auto px-5 sm:px-6">
+      <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Intestazione sezione: fade-in con controllo prefers-reduced-motion */}
         <motion.div
           initial={{
@@ -49,7 +120,7 @@ export const Allocations: React.FC<AllocationsProps> = ({
           </p>
         </motion.div>
 
-        {/* Fotografia della bottiglia su travertino */}
+        {/* Carosello a 5 immagini (3 card visibili) delle edizioni di tenuta */}
         <motion.div
           initial={{
             opacity: 0,
@@ -65,14 +136,101 @@ export const Allocations: React.FC<AllocationsProps> = ({
             delay: shouldReduceMotion ? 0 : 0.08, // 80ms stagger
             ease: [0.4, 0, 0.2, 1],
           }}
-          className="relative aspect-[3/4] max-w-[340px] mx-auto rounded-[10px] overflow-hidden border border-[#ded1c1] bg-[#ded1c1] mb-10 shadow-xs"
+          className="w-full mb-10"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Galleria fotografica delle edizioni di tenuta"
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') handlePrevSlide();
+            if (e.key === 'ArrowRight') handleNextSlide();
+          }}
         >
-          <img
-            src="/src/assets/images/estate_bottle_minimal_1796033192279.jpg"
-            alt="Bottiglia d'olio extravergine di tenuta con etichetta in carta materica posata su blocco di travertino"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
-          />
+          <div
+            className="relative"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500"
+                style={{
+                  transform: `translateX(-${(safeActiveSlide * 100) / visibleCount}%)`,
+                  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                }}
+              >
+                {CAROUSEL_SLIDES.map((slide, index) => (
+                  <div key={slide.src} className="w-full sm:w-1/3 shrink-0 px-2">
+                    <div className="rounded-[10px] overflow-hidden border border-[#ded1c1] bg-[#fffffa] shadow-xs flex flex-col h-full group">
+                      <div className="relative aspect-[3/4] overflow-hidden bg-[#ded1c1]">
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-[6px] bg-[#2a2713]/75 text-[#fffffa] text-[10px] font-mono tabular-nums backdrop-blur-xs">
+                          0{index + 1} / 0{CAROUSEL_SLIDES.length}
+                        </div>
+                      </div>
+                      <div className="p-3.5 border-t border-[#ded1c1]/60 bg-[#fffffa]">
+                        <h3 className="text-[13px] font-sans font-medium text-[#2a2713] leading-snug">
+                          {slide.title}
+                        </h3>
+                        <p className="font-editorial text-[12.5px] text-[#706441] mt-0.5">
+                          {slide.caption}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Controlli Precedente / Successivo */}
+            <button
+              type="button"
+              onClick={handlePrevSlide}
+              aria-label="Immagini precedenti"
+              className="absolute left-4 top-[42%] -translate-y-1/2 w-9 h-9 rounded-[8px] bg-[#fffffa]/90 backdrop-blur-xs border border-[#ded1c1] text-[#2a2713] flex items-center justify-center text-[14px] hover:bg-white active:scale-95 transition-all cursor-pointer shadow-xs z-10"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Immagini successive"
+              className="absolute right-4 top-[42%] -translate-y-1/2 w-9 h-9 rounded-[8px] bg-[#fffffa]/90 backdrop-blur-xs border border-[#ded1c1] text-[#2a2713] flex items-center justify-center text-[14px] hover:bg-white active:scale-95 transition-all cursor-pointer shadow-xs z-10"
+            >
+              →
+            </button>
+          </div>
+
+          {/* Indicatori di scorrimento */}
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Seleziona posizione carosello">
+              {Array.from({ length: maxIndex + 1 }).map((_, index) => {
+                const isActive = index === safeActiveSlide;
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Posizione ${index + 1} di ${maxIndex + 1}`}
+                    onClick={() => setActiveSlide(index)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? 'w-6 bg-[#706441]' : 'w-1.5 bg-[#ded1c1] hover:bg-[#ac947b]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+            <span className="text-[11px] font-mono text-[#706441] tabular-nums">
+              {visibleCount > 1
+                ? `0${safeActiveSlide + 1}–0${safeActiveSlide + visibleCount} / 0${CAROUSEL_SLIDES.length}`
+                : `0${safeActiveSlide + 1} / 0${CAROUSEL_SLIDES.length}`}
+            </span>
+          </div>
         </motion.div>
 
         {/* Schede delle Edizioni con stagger di 80ms tra ciascuna */}

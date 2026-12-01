@@ -23,11 +23,11 @@ export const Hero: React.FC<HeroProps> = ({ onReserveClick }) => {
         }}
       />
 
-      {/* Blocco centrale nella colonna stretta */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6">
-        <div className="max-w-[380px] w-full text-center flex flex-col items-center">
-          {/* Titolo in corsivo con grazie: ~25-27px, interlinea 1.3 */}
-          <h1 className="font-editorial text-[25px] sm:text-[27px] leading-[1.3] text-[#2a2713] text-balance mb-6 drop-shadow-xs">
+      {/* Blocco centrale */}
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-5 sm:px-8">
+        <div className="w-full max-w-[1200px] mx-auto text-center flex flex-col items-center">
+          {/* Titolo in corsivo con grazie */}
+          <h1 className="font-editorial text-[26px] sm:text-[32px] md:text-[36px] leading-[1.25] text-[#2a2713] mb-6 drop-shadow-xs">
             Prima spremitura a freddo della raccolta di novembre, non filtrata e viva.
           </h1>
 
